@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'none'">
+<title>Pixel AI Companion</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="fx"></canvas><div id="flash"></div>
+<div id="char" class="hit" tabindex="0" aria-label="Pixel robot companion"><div id="bubble"></div><canvas id="sprite" width="12" height="18"></canvas></div>
+
+<section id="panel" class="hit" hidden aria-label="Control panel">
+  <header><b>PIXEL&nbsp;AI</b><span id="stState" class="chip">idle</span><span id="stAI" class="chip">AI: local</span><span id="stMic" class="chip">mic off</span><button id="btnMin" title="Collapse panel">–</button></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="chatForm"><input id="txt" autocomplete="off" maxlength="500" placeholder="Type a command or question..."><button type="submit">Send</button></form>
+  <div id="btns"></div>
+  <details id="gamesBox"><summary>Games</summary><div id="gbtns"></div></details>
+  <details id="setBox"><summary>Settings</summary><div id="settings"></div></details>
+</section>
+
+<section id="game" class="hit" hidden aria-label="Mini-game">
+  <header><b id="gtitle">GAME</b><span id="ghud"></span>
+    <button id="gStart">Start</button><button id="gPause">Pause</button><button id="gRestart">Restart</button><button id="gClose">X</button></header>
+  <canvas id="gcv" width="480" height="300"></canvas>
+  <small>Drone: click drones (60s). Dodge: mouse or arrows/WASD. P = pause.</small>
+</section>
+<script src="js/sprite.js"></script><script src="js/audio.js"></script><script src="js/games.js"></script><script src="renderer.js"></script>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "name": "pixel-ai-companion",
+  "version": "1.0.0",
+  "description": "Pixel art AI desktop companion",
+  "main": "main.js",
+  "author": "Pixel AI Companion",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.pixelai.companion",
+    "productName": "Pixel AI Companion",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "js/**/*",
+      "renderer.js",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "PixelAI-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PixelAI-Portable-${version}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  }
+}
