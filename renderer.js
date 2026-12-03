@@ -207,7 +207,11 @@ async function toggleMic() {
 const act = async (id, en, ar) => { const r = await api.action(id); say(r && r.ok ? T(en, ar) : T('That action failed.', 'فشل هذا الإجراء.')); };
 const showScore = () => { const r = Games.lastResult; say(r ? T(`Last game: ${r.kind === 'drone' ? 'Drone Practice' : 'Asteroid Dodge'}, score ${r.score}.`, `آخر لعبة: النتيجة ${r.score}.`) : T('No game played yet.', 'لم تُلعب أي لعبة بعد.')); };
 const helpText = () => say(T('Try: follow me, walk, run, fly, hover, land, sleep, wake up, repulsor, unibeam, charge reactor, start drone training, start asteroid dodge, stop game, show score, open calculator, open notepad, open browser, what time is it, system info.', 'جرّب: تابعني، امشي، اجري، طير، ثبت، اهبط، نام، اصحى، ريبلسور، يوني بيم، اشحن، لعبة الدرون، لعبة الكويكبات، أوقف اللعبة، النتيجة، افتح الحاسبة، افتح المفكرة، افتح المتصفح، كم الساعة، معلومات النظام.'));
+function goTo(x) { if (!awake()) return; st.follow = false; st.tx = x; if (air()) { st.ty = st.y; setMode('fly'); } else setMode('run'); }
 const INT = [
+    [/(go|move|walk|run|fly|روح|اذهب|امشي|اجري|طير).*(left|يسار)|(left|يسار).*(corner|edge|side|زاوية|ركن|جنب|حافة)/, () => goTo(0), 'Going to the left corner.', 'ذاهب إلى الركن الأيسر.'],
+  [/(go|move|walk|run|fly|روح|اذهب|امشي|اجري|طير).*(right|يمين)|(right|يمين).*(corner|edge|side|زاوية|ركن|جنب|حافة)/, () => goTo(W - CW), 'Going to the right corner.', 'ذاهب إلى الركن الأيمن.'],
+  [/(go|move|walk|run|fly|روح|اذهب|امشي|اجري|طير).*(center|middle|وسط|نص)/, () => goTo((W - CW) / 2), 'Going to the center.', 'ذاهب إلى المنتصف.'],
   [/stop game|(اوقف|أوقف|وقف|انهي|أنهي) (ال)?لعبة/, () => closeGame(), 'Game stopped.', 'تم إيقاف اللعبة.'],
   [/drone|درون/, () => openGame('drone'), 'Drone training started. Click the drones!', 'بدأ تدريب الدرون. اضغط على الدرونات!'],
   [/asteroid|كويكب/, () => openGame('dodge'), 'Asteroid dodge started. Good luck!', 'بدأت لعبة الكويكبات. حظاً موفقاً!'],
